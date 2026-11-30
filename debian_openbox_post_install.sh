@@ -67,7 +67,7 @@ apt-get install -y \
     openjdk-21-jre-headless git openssh-client openssh-server nfs-common \
     xdotool xinput input-remapper input-remapper-gtk pkexec unclutter ufw \
     v4l-utils ffmpeg flatpak apt-transport-https psmisc wmctrl mpv tilix \
-    picom network-manager network-manager-gnome
+    picom network-manager network-manager-gnome gvfs-backends gvfs-fuse smbclient
 
 # Install Chromium, which is used by run.sh for the kiosk window.
 apt-get install chromium -y

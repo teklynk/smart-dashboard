@@ -87,7 +87,7 @@ sudo apt install -y net-tools network-manager pavucontrol curl wget python3-full
 openjdk-21-jre-headless git openssh-client openssh-server nfs-common \
 xdotool xinput input-remapper input-remapper-gtk pkexec unclutter ufw v4l-utils ffmpeg \
 flatpak lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings \
-apt-transport-https psmisc seahorse wmctrl mpv tilix
+apt-transport-https psmisc seahorse wmctrl mpv tilix picom gvfs-backends gvfs-fuse smbclient
 ```
 > You can use `wmctrl` to open most desktop apps fullscreen: `flatpak run org.localsend.localsend_app >/dev/null 2>&1 & sleep 1 && wmctrl -r :ACTIVE: -b add,fullscreen,above`
 
@@ -95,10 +95,10 @@ apt-transport-https psmisc seahorse wmctrl mpv tilix
 
 > You can use `xdotool` to perform window actions: `gparted & sleep 1 && xdotool search --name "/dev/sda - GParted" --limit 1 windowactivate --sync windowstate --add fullscreen above`
 
-### Install Brave Browser
+### Install Chromium Browser
 
 ```bash
-curl -fsS https://dl.brave.com/install.sh | FLAVOR=origin sh
+sudo apt install chromium -y
 ```
 
 ### Set Up Flatpak
@@ -145,7 +145,7 @@ Rename `apps-sample.json`, `tools-sample.json` and `weather-sample.json` to `app
 
 The dashboard will be available at http://localhost:8080.
 
-> `run.sh` handles everything: generates backgrounds.json from images in static/backgrounds/, kills any existing instances, starts the Flask server, and launches Brave in kiosk mode pointing at the dashboard.
+> `run.sh` handles everything: generates backgrounds.json from images in static/backgrounds/, kills any existing instances, starts the Flask server, and launches Chromium in kiosk mode pointing at the dashboard.
 
 ## Configuration
 

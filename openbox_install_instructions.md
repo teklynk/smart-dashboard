@@ -119,7 +119,7 @@ sudo systemctl enable --now bluetooth
 sudo apt install -y net-tools pavucontrol curl wget python3-full python3-pip \
 openjdk-21-jre-headless git openssh-client openssh-server nfs-common \
 xdotool xinput input-remapper input-remapper-gtk pkexec unclutter ufw v4l-utils ffmpeg \
-flatpak apt-transport-https psmisc wmctrl mpv tilix picom network-manager network-manager-gnome
+flatpak apt-transport-https psmisc wmctrl mpv tilix picom network-manager network-manager-gnome gvfs-backends gvfs-fuse smbclient
 ```
 > You can use `wmctrl` to open most desktop apps fullscreen: `flatpak run org.localsend.localsend_app >/dev/null 2>&1 & sleep 1 && wmctrl -r :ACTIVE: -b add,fullscreen,above`
 
@@ -178,7 +178,7 @@ Rename `apps-sample.json`, `tools-sample.json` and `weather-sample.json` to `app
 
 The dashboard will be available at http://localhost:8080.
 
-> `run.sh` handles everything: generates backgrounds.json from images in static/backgrounds/, kills any existing instances, starts the Flask server, and launches Brave in kiosk mode pointing at the dashboard.
+> `run.sh` handles everything: generates backgrounds.json from images in static/backgrounds/, kills any existing instances, starts the Flask server, and launches Chromium in kiosk mode pointing at the dashboard.
 
 ### Autostart
 

@@ -29,7 +29,7 @@ This isn't just a media center launcher. It's a platform that adapts to whatever
 
 Choose your setup based on needs:
 
-- **[OpenBox](openbox_install_instructions.md)** — Minimal, lightweight. Just a window manager and compositor. Ideal for dedicated kiosks.
+- **[OpenBox](openbox_install_instructions.md)** (Recommended Method) — Minimal, lightweight. Just a window manager and compositor. Ideal for dedicated kiosks.
 - **[XFCE](xfce_install_instructions.md)** — Full desktop capabilities. Great if you need to switch users or access a traditional desktop environment.
 
 Both options are tested on **Debian 13 (Trixie)**.
@@ -39,7 +39,7 @@ Both options are tested on **Debian 13 (Trixie)**.
 - **OS:** Debian 13 (Trixie)
 - **Desktop Environment:** XFCE4 or OpenBox
 - **Display Manager:** LightDM
-- **Browser:** Brave (Origin flavor)
+- **Browser:** Chromium
 
 ## Configuration
 
@@ -72,16 +72,8 @@ The UI runs in a web browser. A Python/Flask backend handles launching apps and 
 | Route | Purpose |
 |---|---|
 | `/` | Renders the dashboard with apps, tools, weather, and backgrounds |
-| `/launch?app=AppName` | Launches a desktop app (Flatpak) or web app (Brave kiosk) |
+| `/launch?app=AppName` | Launches a desktop app (Flatpak) or web app (Chromium kiosk) |
 | `/tool?tool=ToolID` | Executes a system tool/action |
-
-**Web apps** launch in isolated Brave instances:
-
-```bash
-brave-origin --app="<url>" --kiosk --class=WebApp-<Name> --name=WebApp-<Name> --user-data-dir=<unique-dir> --force-device-scale-factor=<factor>
-```
-
-Each gets its own user data directory and window class, allowing the dashboard to cleanly close one app before opening another.
 
 **Desktop apps** launch via their command (typically flatpak run ...).
 
@@ -98,6 +90,13 @@ These optional tools extend Smart Dashboard further:
 - **Video Conferencing** — Webcam integration with talk.brave.com, zoom, jitsi
 - **caldera-music** — Multi-room music (Plexamp alternative)
 - **onboard** — On-screen keyboard (It features auto-show functionality when text input fields are focused)
+- **Moonlight** — Local Game Streaming from Steam 
+- **OpenVPN** — Automatically connect to VPN on start up
+- **Steam** — Game client. Launch in Big Picture mode
+- **Nexus Launcher** — Xbox games launcher
+- **Heroic Games Launcher** — Play games from GOG, Epic, Amazon
+- **ChiakiNG** — Remote stream your PS4 or PS5 to your PC
+
 
 ## Demos
 
